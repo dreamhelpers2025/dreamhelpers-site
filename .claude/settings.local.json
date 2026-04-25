@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh auth *)",
+      "PowerShell(gh --version)",
+      "PowerShell(gh auth status)",
+      "PowerShell($tools = @\\('git','node','npm','winget','choco'\\); foreach \\($t in $tools\\) { try { $v = & $t --version 2>&1 | Select-Object -First 1; Write-Output \"$t : $v\" } catch { Write-Output \"$t : NOT FOUND\" } })",
+      "PowerShell($paths = @\\(\"$env:ProgramFiles\\\\GitHub CLI\\\\gh.exe\",\"$env:ProgramFiles\\\\nodejs\\\\node.exe\",\"$env:ProgramFiles\\\\nodejs\\\\npm.cmd\"\\); foreach \\($p in $paths\\) { if \\(Test-Path $p\\) { Write-Output \"OK: $p\" } else { Write-Output \"MISSING: $p\" } })",
+      "PowerShell($env:PATH = \"$env:ProgramFiles\\\\GitHub CLI;$env:ProgramFiles\\\\nodejs;$env:PATH\"; gh --version; node --version; npm --version)",
+      "WebFetch(domain:dreamhelpers.org)"
+    ]
+  }
+}

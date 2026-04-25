@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const link = (p: string) => `${base}${p}`;
+
+const values = [
+  { title: 'Integrity first', body: 'We uphold honesty and transparency in every interaction — the foundation of trust with clients and candidates alike.' },
+  { title: 'Team collaboration', body: 'Recruiting works best as a partnership between recruiters, clinics, and candidates aligned around shared goals.' },
+  { title: 'Professional growth', body: 'We invest in long-term development, helping people pursue careers that match their values and aspirations.' },
+  { title: 'Strategic partnership', body: 'We build long-term relationships, learning your culture and challenges so the match works today and tomorrow.' },
+  { title: 'Inclusive culture', body: 'We advocate for hiring practices that are diverse, equitable, and accessible — because authentic teams are sustainable teams.' },
+  { title: 'Customer satisfaction', body: 'Success means everyone — practice and professional — feels heard, valued, and well-matched.' },
+];
+
+const team = [
+  {
+    name: 'Rob Lechtenberg',
+    role: 'Co-Founder · Talent Strategy & Partnerships',
+    bio: 'Background in talent development, recruiting, higher-ed leadership, and small business ownership. Believes the right environment is the foundation for people to reach their full potential. Pacific Northwest, with wife Shellie, three daughters, and two pets.',
+  },
+  {
+    name: 'Grant Reynolds',
+    role: 'Co-Founder · Strategic Operations & Growth',
+    bio: 'A decade-plus of leadership in retail operations, team development, and customer experience. Started in animal hospitals as a teen. Lives in Olympia, WA with wife Meagan and two children.',
+  },
+  {
+    name: 'Shellie Lechtenberg',
+    role: 'Operations Lead · Talent Sourcing Coordinator',
+    bio: 'Detail-driven background in copy editing, payroll, and small business ownership. Joined to help veterinary teams find healthier, more supportive work environments.',
+  },
+  {
+    name: 'Meagan Reynolds',
+    role: 'Content & Community Manager · Recruiting Associate',
+    bio: 'PR, customer service, and writing background with an English degree. Creates content addressing the real challenges of veterinary practice. Homeschooling mom of two in Olympia, WA.',
+  },
+  {
+    name: 'Sadia Clark',
+    role: 'Senior Recruiting Partner',
+    bio: 'Five-plus years in recruiting, with a path that started at a wildlife preserve helping retired tigers. Graduate degree in business from Nova Southeastern. Lives in Florida with husband and three children.',
+  },
+];
+---
+<BaseLayout title="About — Dream Helpers Veterinary Recruiting">
+  <section class="container-x pt-20 pb-12">
+    <p class="eyebrow mb-4">About</p>
+    <h1 class="text-4xl md:text-6xl max-w-3xl leading-[1.05]">
+      Your trusted partner for precise recruiting in veterinary medicine.
+    </h1>
+    <p class="mt-6 text-lg text-ink-soft max-w-prose">
+      We help veterinary professionals and clinics thrive through thoughtful matches rooted in empathy, integrity, and a deep respect for the field.
+    </p>
+  </section>
+
+  <section class="container-x py-12 grid md:grid-cols-2 gap-10">
+    <div class="rounded-3xl bg-white border border-ink/10 p-8">
+      <p class="eyebrow mb-2">Mission</p>
+      <p class="text-xl leading-relaxed">
+        We help veterinary professionals and clinics thrive by creating thoughtful matches rooted in empathy, integrity, and a deep respect for the field.
+      </p>
+    </div>
+    <div class="rounded-3xl bg-brand-700 text-white p-8">
+      <p class="text-sm font-medium uppercase tracking-[0.18em] text-brand-100 mb-2">Vision</p>
+      <p class="text-xl leading-relaxed text-white/95">
+        To help veterinary professionals and practices thrive by putting people, purpose, and compassion at the heart of every hire.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-x py-16">
+    <div class="max-w-2xl">
+      <p class="eyebrow mb-3">Our story</p>
+      <h2 class="text-3xl md:text-4xl">Founded by friends who care about the people behind the work.</h2>
+    </div>
+    <p class="mt-6 text-ink-soft max-w-prose text-lg">
+      Dream Helpers was founded by longtime friends with deep experience in leadership, recruiting, and a personal connection to veterinary care. We saw an opportunity to make hiring more human, more thoughtful, and more aligned with the values that matter — empathy, integrity, and well-being. Our people-first, data-informed approach goes beyond résumés: personalized recruiting, mental-health check-ins, and ongoing insight into industry well-being.
+    </p>
+  </section>
+
+  <section class="bg-white border-y border-ink/10">
+    <div class="container-x py-20">
+      <div class="max-w-2xl mb-12">
+        <p class="eyebrow mb-3">Values</p>
+        <h2 class="text-3xl md:text-4xl">What guides our work.</h2>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {values.map((v) => (
+          <div class="rounded-2xl border border-ink/10 p-6 hover:border-brand-300 transition">
+            <h3 class="text-lg">{v.title}</h3>
+            <p class="mt-2 text-ink-soft">{v.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container-x py-20">
+    <div class="max-w-2xl mb-12">
+      <p class="eyebrow mb-3">Team</p>
+      <h2 class="text-3xl md:text-4xl">The people behind Dream Helpers.</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6">
+      {team.map((m) => (
+        <article class="rounded-2xl bg-white border border-ink/10 p-7">
+          <div class="flex items-start gap-4">
+            <div class="size-12 rounded-full bg-brand-100 text-brand-800 font-display flex items-center justify-center text-lg shrink-0">
+              {m.name.split(' ').map((n) => n[0]).join('').slice(0,2)}
+            </div>
+            <div>
+              <h3 class="text-lg">{m.name}</h3>
+              <p class="text-sm text-brand-700">{m.role}</p>
+            </div>
+          </div>
+          <p class="mt-4 text-ink-soft">{m.bio}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="container-x pb-24">
+    <div class="rounded-3xl bg-brand-50 border border-brand-200 p-10 md:p-14 grid md:grid-cols-[1.4fr_1fr] gap-6 items-center">
+      <div>
+        <h2 class="text-3xl">Let’s talk about your team.</h2>
+        <p class="mt-3 text-ink-soft max-w-prose">Whether you’re hiring or exploring your next role, we’d love to hear from you.</p>
+      </div>
+      <div class="flex flex-wrap gap-3 md:justify-end">
+        <a href={link('/contact')} class="btn-primary">Contact us</a>
+        <a href={link('/services')} class="btn-ghost">Our services</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

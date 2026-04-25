@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Contact — Dream Helpers">
+  <section class="container-x pt-20 pb-12 grid md:grid-cols-2 gap-12">
+    <div>
+      <p class="eyebrow mb-4">Contact</p>
+      <h1 class="text-4xl md:text-6xl leading-[1.05]">Get in touch.</h1>
+      <p class="mt-6 text-lg text-ink-soft max-w-prose">
+        Have questions or looking to hire? Reach out and we’ll help you find the right fit for your veterinary team.
+      </p>
+
+      <dl class="mt-10 space-y-6 text-base">
+        <div>
+          <dt class="text-sm font-medium text-ink">Email</dt>
+          <dd class="mt-1"><a class="text-brand-700 hover:underline" href="mailto:connect@dreamhelpers.org">connect@dreamhelpers.org</a></dd>
+        </div>
+        <div>
+          <dt class="text-sm font-medium text-ink">Phone</dt>
+          <dd class="mt-1"><a class="text-brand-700 hover:underline" href="tel:+13605290403">(360) 529-0403</a></dd>
+        </div>
+        <div>
+          <dt class="text-sm font-medium text-ink">Hours</dt>
+          <dd class="mt-1 text-ink-soft">Monday–Friday, 9am–5pm Pacific</dd>
+        </div>
+      </dl>
+    </div>
+
+    <form
+      action="https://formspree.io/f/yourFormId"
+      method="POST"
+      class="rounded-3xl bg-white border border-ink/10 p-8 space-y-5"
+    >
+      <p class="text-sm text-ink/60">
+        Note: this form is wired to a placeholder endpoint. Replace the <code>action</code> URL with your form provider (Formspree, Basin, Netlify Forms, etc.) before going live.
+      </p>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <label class="block">
+          <span class="text-sm font-medium text-ink">First name</span>
+          <input required name="firstName" class="mt-1 w-full rounded-lg border border-ink/15 px-3 py-2 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none" />
+        </label>
+        <label class="block">
+          <span class="text-sm font-medium text-ink">Last name</span>
+          <input required name="lastName" class="mt-1 w-full rounded-lg border border-ink/15 px-3 py-2 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none" />
+        </label>
+      </div>
+      <label class="block">
+        <span class="text-sm font-medium text-ink">Email</span>
+        <input required type="email" name="email" class="mt-1 w-full rounded-lg border border-ink/15 px-3 py-2 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none" />
+      </label>
+      <label class="block">
+        <span class="text-sm font-medium text-ink">Phone</span>
+        <input type="tel" name="phone" class="mt-1 w-full rounded-lg border border-ink/15 px-3 py-2 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none" />
+      </label>
+      <label class="block">
+        <span class="text-sm font-medium text-ink">Message</span>
+        <textarea required name="message" rows="5" class="mt-1 w-full rounded-lg border border-ink/15 px-3 py-2 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none"></textarea>
+      </label>
+      <button type="submit" class="btn-primary w-full sm:w-auto">Send message</button>
+    </form>
+  </section>
+</BaseLayout>

@@ -1,0 +1,38 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const link = (p: string) => `${base}${p}`;
+const year = new Date().getFullYear();
+---
+<footer class="mt-32 border-t border-ink/10 bg-white/60">
+  <div class="container-x py-16 grid gap-10 md:grid-cols-3">
+    <div class="space-y-4">
+      <div class="font-display text-xl">Dream<span class="text-brand-700">Helpers</span></div>
+      <p class="text-ink/70 max-w-sm">
+        Empowering veterinary practices with dedicated, skilled professionals — and helping veterinary teams thrive.
+      </p>
+    </div>
+    <div>
+      <div class="text-sm font-medium text-ink mb-3">Explore</div>
+      <ul class="space-y-2 text-sm text-ink/70">
+        <li><a href={link('/')} class="hover:text-brand-700">Home</a></li>
+        <li><a href={link('/about')} class="hover:text-brand-700">About</a></li>
+        <li><a href={link('/services')} class="hover:text-brand-700">Recruiting Services</a></li>
+        <li><a href={link('/vets-survey')} class="hover:text-brand-700">V.E.T. Survey</a></li>
+        <li><a href={link('/contact')} class="hover:text-brand-700">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="text-sm font-medium text-ink mb-3">Contact</div>
+      <ul class="space-y-2 text-sm text-ink/70">
+        <li><a href="mailto:connect@dreamhelpers.org" class="hover:text-brand-700">connect@dreamhelpers.org</a></li>
+        <li><a href="tel:+13605290403" class="hover:text-brand-700">(360) 529-0403</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-ink/10">
+    <div class="container-x py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink/50">
+      <span>© {year} Dream Helpers. All rights reserved.</span>
+      <span>Built with Astro + Tailwind.</span>
+    </div>
+  </div>
+</footer>

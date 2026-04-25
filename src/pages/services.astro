@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const link = (p: string) => `${base}${p}`;
+
+const included = [
+  { title: 'Candidate sourcing', body: 'Active recruitment of licensed veterinarians, technicians, and support staff aligned with your practice.' },
+  { title: 'Resume screening', body: 'Thorough qualification review with attention to alignment with clinic values and culture.' },
+  { title: 'Initial interviews', body: 'Pre-screening assessments of communication, clinical experience, and fit.' },
+  { title: 'Offer & onboarding support', body: 'Integration assistance and follow-up check-ins so new hires settle in well.' },
+];
+
+const faqs = {
+  practices: [
+    { q: 'Why work with Dream Helpers?', a: 'Hiring the right veterinarian isn’t just about filling a schedule. We combine the reach of a recruiting firm with the care of a strategic partner — proactively sourcing and vetting candidates aligned with your culture, not just the job description.' },
+    { q: 'What positions do you recruit for?', a: 'DVMs (new graduates and experienced clinicians), Registered Veterinary Technicians (RVTs), and select support staff or leadership roles.' },
+    { q: 'How does your process work?', a: 'After an intake conversation we begin sourcing, screening, and presenting candidates who align with your needs — staying in close contact throughout as a true partner.' },
+    { q: 'How much do your services cost?', a: 'Placement fees are a percentage of the hired candidate’s first-year base salary, varying by experience level and role. We’ll walk you through pricing and what makes sense for your practice.' },
+    { q: 'Is there a guarantee period?', a: 'Yes — we offer a replacement guarantee if things don’t work out within a set timeframe. Specific terms are reviewed before any engagement begins.' },
+    { q: 'What if we’re not actively hiring?', a: 'We can flag outstanding candidates and include your practice in our anonymous mental-health and workplace-satisfaction surveys — no strings attached.' },
+  ],
+  professionals: [
+    { q: 'Does it cost anything to work with you as a candidate?', a: 'Never. Our services are completely free for candidates.' },
+    { q: 'What support do you provide job seekers?', a: 'Resume tips, interview prep, guidance on negotiating offers, and honest insights into practice culture and leadership styles.' },
+    { q: 'Will my job search be confidential?', a: 'Absolutely. We never share your information with any clinic without your permission, and we’re happy to work around your schedule.' },
+    { q: 'I’m a new grad — can you still help me?', a: 'Yes. We love working with new graduates and understand the unique challenges of transitioning into practice.' },
+    { q: 'I’m not looking to change jobs yet — can I still connect?', a: 'Absolutely. Many of our best relationships start long before someone is ready to move.' },
+  ],
+};
+---
+<BaseLayout title="Recruiting Services — Dream Helpers">
+  <section class="container-x pt-20 pb-12">
+    <p class="eyebrow mb-4">Recruiting Services</p>
+    <h1 class="text-4xl md:text-6xl max-w-3xl leading-[1.05]">
+      End-to-end staffing solutions for veterinary practices.
+    </h1>
+    <p class="mt-6 text-lg text-ink-soft max-w-prose">
+      From full-time veterinarian placements to relief staffing and complete clinical team builds — we handle the whole hiring process so you can focus on care.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href={link('/contact')} class="btn-primary">Get started</a>
+    </div>
+  </section>
+
+  <section class="container-x py-16">
+    <div class="max-w-2xl mb-12">
+      <p class="eyebrow mb-3">What’s included</p>
+      <h2 class="text-3xl md:text-4xl">A complete process, handled with care.</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6">
+      {included.map((i, idx) => (
+        <div class="rounded-2xl bg-white border border-ink/10 p-7">
+          <div class="font-display text-brand-700 text-2xl">{String(idx + 1).padStart(2, '0')}</div>
+          <h3 class="mt-3 text-xl">{i.title}</h3>
+          <p class="mt-3 text-ink-soft">{i.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-white border-y border-ink/10">
+    <div class="container-x py-20">
+      <div class="max-w-2xl mb-10">
+        <p class="eyebrow mb-3">FAQ</p>
+        <h2 class="text-3xl md:text-4xl">For veterinary practices.</h2>
+      </div>
+      <div class="divide-y divide-ink/10 border border-ink/10 rounded-2xl bg-cream/40">
+        {faqs.practices.map((f) => (
+          <details class="group p-6">
+            <summary class="cursor-pointer list-none flex items-start justify-between gap-6">
+              <span class="font-medium text-ink">{f.q}</span>
+              <span class="text-brand-700 group-open:rotate-45 transition text-2xl leading-none">+</span>
+            </summary>
+            <p class="mt-3 text-ink-soft">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container-x py-20">
+    <div class="max-w-2xl mb-10">
+      <p class="eyebrow mb-3">FAQ</p>
+      <h2 class="text-3xl md:text-4xl">For veterinary professionals.</h2>
+    </div>
+    <div class="divide-y divide-ink/10 border border-ink/10 rounded-2xl bg-white">
+      {faqs.professionals.map((f) => (
+        <details class="group p-6">
+          <summary class="cursor-pointer list-none flex items-start justify-between gap-6">
+            <span class="font-medium text-ink">{f.q}</span>
+            <span class="text-brand-700 group-open:rotate-45 transition text-2xl leading-none">+</span>
+          </summary>
+          <p class="mt-3 text-ink-soft">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="container-x pb-24">
+    <div class="rounded-3xl bg-brand-700 text-white p-10 md:p-14 grid md:grid-cols-[1.4fr_1fr] gap-6 items-center">
+      <div>
+        <h2 class="text-3xl text-white">Let’s find your next great hire.</h2>
+        <p class="mt-3 text-brand-100/90 max-w-prose">Tell us about the role and the kind of teammate you’re looking for.</p>
+      </div>
+      <div class="flex flex-wrap gap-3 md:justify-end">
+        <a href={link('/contact')} class="btn bg-white text-brand-800 hover:bg-cream">Contact us</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
